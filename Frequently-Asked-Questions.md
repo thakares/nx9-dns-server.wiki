@@ -252,7 +252,7 @@ Please use GitHub issues:
 
 ### Is there a development roadmap?
 
-Yes, see our [Roadmap](ROADMAP.md) for planned features and development priorities.
+Yes, see our [Roadmap](./ROADMAP) for planned features and development priorities.
 
 ### How can I support the project?
 
