@@ -15,7 +15,8 @@ nx9-dns-server is designed to serve as an authoritative DNS server for any domai
 * [[DNSSEC Implementation](./DNSSEC-Implementation)]- DNSSEC support and configuration
 * [[Deployment Options](./Deployment-Options)]- Traditional and Docker deployment methods
 * [[Configuration Reference](./Configuration-Reference)] - Configuration Reference
-
+* [[Testing and Diagnostics](./Testing-and-Diagnostics)] - Testing and Diagnostics
+ 
 
 ## Project Status
 
