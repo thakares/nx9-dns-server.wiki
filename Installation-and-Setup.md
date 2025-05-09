@@ -30,7 +30,7 @@ Before installing nx9-dns-server, ensure you have the following:
 
 ### Method 2: Docker Deployment
 
-See the [[Deployment Options](https:///Deployment-Options)](Deployment-Options) page for Docker installation instructions.
+See the [[Deployment Options](./Deployment-Options)]page for Docker installation instructions.
 
 ## Initial Setup
 
@@ -102,7 +102,7 @@ If you want to enable DNSSEC, follow these steps:
    export DNSSEC_KEY_FILE="/path/to/Kyourdomain.tld.+008+24550.key"
    ```
 
-For more details on DNSSEC setup, see the [[DNSSEC Implementation](https:///DNSSEC-Implementation)](DNSSEC-Implementation) page.
+For more details on DNSSEC setup, see the [[DNSSEC Implementation](./DNSSEC-Implementation)] page.
 
 ## Next Steps
 
@@ -113,4 +113,4 @@ After installation, you might want to:
 3. Set up API access (coming soon)
 4. Create user accounts (coming soon)
 
-See the [[DNS Record Management](https:///DNS-Record-Management)](DNS-Record-Management) page for information on managing DNS records.
+See the [[DNS Record Management](./DNS-Record-Management)] page for information on managing DNS records.
