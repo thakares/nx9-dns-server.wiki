@@ -1,253 +1,309 @@
-# Contributing to nx9-dns-server
+# Contributing Guidelines
 
-Thank you for considering contributing to nx9-dns-server! This document provides guidelines and instructions to help you contribute effectively to this project.
+Thank you for considering contributing to nx9-dns-server! This document outlines the process for contributing to the project and provides guidelines to ensure your contributions can be efficiently reviewed and integrated.
 
 ## Table of Contents
 
 - [Code of Conduct](#code-of-conduct)
 - [Getting Started](#getting-started)
-  - [Project Setup](#project-setup)
-  - [Development Environment](#development-environment)
-- [How to Contribute](#how-to-contribute)
-  - [Reporting Bugs](#reporting-bugs)
-  - [Suggesting Enhancements](#suggesting-enhancements)
-  - [Code Contributions](#code-contributions)
-- [Pull Request Process](#pull-request-process)
-- [Style Guidelines](#style-guidelines)
-  - [Rust Code Style](#rust-code-style)
-  - [Commit Messages](#commit-messages)
-  - [Documentation](#documentation)
+- [Development Environment](#development-environment)
+- [Contribution Workflow](#contribution-workflow)
+- [Code Style](#code-style)
+- [Testing Guidelines](#testing-guidelines)
+- [Documentation](#documentation)
 - [Priority Areas](#priority-areas)
-- [Community](#community)
-- [License](#license)
+- [Issue and Pull Request Process](#issue-and-pull-request-process)
+- [Commit Message Guidelines](#commit-message-guidelines)
+- [Review Process](#review-process)
+- [Release Process](#release-process)
+- [Getting Help](#getting-help)
 
 ## Code of Conduct
 
-By participating in this project, you are expected to uphold our [Code of Conduct](CODE_OF_CONDUCT.md). Please report unacceptable behavior to [project maintainers](mailto:maintainer@example.com).
+All contributors are expected to adhere to our Code of Conduct. Please read [CODE_OF_CONDUCT.md](https://github.com/thakares/nx9-dns-server/blob/main/CODE_OF_CONDUCT.md) before contributing to ensure a respectful and inclusive environment for everyone.
 
 ## Getting Started
 
-### Project Setup
-
 1. **Fork the repository** on GitHub
-2. **Clone your fork**:
+2. **Clone your fork** to your local machine:
    ```bash
-   git clone https://github.com/your-username/nx9-dns-server.git
+   git clone https://github.com/YOUR_USERNAME/nx9-dns-server.git
    cd nx9-dns-server
    ```
-3. **Add the upstream remote**:
+3. **Add the upstream repository** as a remote to keep your fork in sync:
    ```bash
    git remote add upstream https://github.com/thakares/nx9-dns-server.git
    ```
-4. **Create a branch** for your work:
+4. **Create a new branch** for your contribution:
    ```bash
    git checkout -b feature/your-feature-name
    ```
 
-### Development Environment
+## Development Environment
 
-#### Requirements
-- Rust (stable, 1.70+)
-- SQLite 3.x
-- Cargo and standard Rust toolchain
+### Prerequisites
 
-#### Setup
-1. **Install dependencies**:
+- Rust (latest stable version) - [Installation instructions](https://www.rust-lang.org/tools/install)
+- SQLite development libraries
+- OpenSSL development libraries
+
+### Setup
+
+1. Install Rust dependencies:
    ```bash
-   # For Debian/Ubuntu
-   sudo apt-get install build-essential pkg-config libsqlite3-dev
-   
-   # For Fedora/RHEL
-   sudo dnf install gcc sqlite-devel pkgconfig
-   
-   # For macOS with Homebrew
-   brew install sqlite
+   cargo install cargo-audit cargo-watch cargo-insta
    ```
 
-2. **Compile and run the project**:
+2. Set up pre-commit hooks:
+   ```bash
+   cp hooks/pre-commit .git/hooks/
+   chmod +x .git/hooks/pre-commit
+   ```
+
+3. Build the project:
    ```bash
    cargo build
-   cargo run
    ```
 
-3. **Run tests**:
+4. Create a development database:
+   ```bash
+   cp conf/dns.db.sample dev-dns.db
+   sqlite3 dev-dns.db < conf/dns_records.sql
+   ```
+
+5. Run the tests:
    ```bash
    cargo test
    ```
 
-## How to Contribute
+6. Start the server in development mode:
+   ```bash
+   DNS_DB_PATH=dev-dns.db DNS_BIND=127.0.0.1:5353 cargo run
+   ```
 
-### Reporting Bugs
+## Contribution Workflow
 
-Before submitting a bug report:
-- Check the [issue tracker](https://github.com/thakares/nx9-dns-server/issues) to see if the issue has already been reported
-- Make sure you're using the latest version of the software
-- Perform a quick search to see if the problem has already been addressed
-
-When submitting a bug report:
-1. Use the bug report template provided
-2. Include a clear and descriptive title
-3. Describe the exact steps to reproduce the issue
-4. Provide specific examples to demonstrate the steps
-5. Describe the behavior you observed and what you expected to see
-6. Include relevant logs, screenshots, or other materials
-7. Mention your environment (OS, Rust version, etc.)
-
-### Suggesting Enhancements
-
-Enhancement suggestions are tracked as GitHub issues. When creating an enhancement suggestion:
-1. Use the feature request template provided
-2. Include a clear and descriptive title
-3. Provide a detailed description of the proposed functionality
-4. Explain why this enhancement would be useful to most users
-5. List any alternatives you've considered
-6. Include any mockups or examples if applicable
-
-### Code Contributions
-
-We're actively seeking contributions in these areas:
-
-1. **Web UI Development**
-   - Frontend components and integration with backend
-   - UI/UX design for DNS management
-
-2. **API Service**
-   - RESTful API implementation
-   - Authentication and permission handling
-   - Request validation
-
-3. **User Management**
-   - Authentication systems
-   - Role-based access control
-   - User onboarding flows
-
-4. **DNSSEC Improvements**
-   - Key rotation automation
-   - Signature verification tools
-   - DNSSEC validation utilities
-
-5. **Core DNS Improvements**
-   - Performance optimizations
-   - Additional record type support
-   - Protocol extensions
-
-6. **Documentation and Testing**
-   - Improving guides and examples
-   - Unit and integration tests
-   - Benchmarking tools
-
-## Pull Request Process
-
-1. **Update your fork** with the latest from upstream:
+1. **Sync your fork** with the upstream repository:
    ```bash
    git fetch upstream
+   git checkout main
    git merge upstream/main
+   git push origin main
    ```
 
-2. **Implement your changes** and commit them to your feature branch
+2. **Create a new branch** for your work:
+   ```bash
+   git checkout -b feature/your-feature-name
+   ```
 
-3. **Run the test suite** to ensure your changes don't break existing functionality:
+3. **Implement your changes**
+
+4. **Add tests** for your changes
+
+5. **Update documentation** if necessary
+
+6. **Run tests** to ensure they pass:
    ```bash
    cargo test
    ```
 
-4. **Add or update tests** as needed for your new functionality
+7. **Format your code**:
+   ```bash
+   cargo fmt
+   ```
 
-5. **Update documentation** including README.md if needed
+8. **Run lints**:
+   ```bash
+   cargo clippy
+   ```
 
-6. **Submit a pull request** to the main repository:
-   - Fill out the PR template completely
-   - Reference any related issues (e.g., "Fixes #123")
-   - Include a clear description of the changes and their motivation
-   - Add screenshots or terminal output if relevant
+9. **Commit your changes** with meaningful commit messages
 
-7. **Code review process**:
-   - Maintainers will review your PR
-   - Address any requested changes or feedback
-   - Once approved, maintainers will merge your PR
+10. **Push your branch** to your fork:
+    ```bash
+    git push origin feature/your-feature-name
+    ```
 
-## Style Guidelines
+11. **Create a Pull Request** from your fork to the upstream repository
 
-### Rust Code Style
+## Code Style
 
-- Follow the [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/)
-- Use `rustfmt` to format your code:
-  ```bash
-  cargo fmt
-  ```
-- Use `clippy` to catch common mistakes and non-idiomatic code:
-  ```bash
-  cargo clippy
-  ```
-- Follow the existing project style for consistency
-- Use meaningful variable and function names
-- Include comments for complex sections of code
-- Write comprehensive documentation for public API functions
+We follow the standard Rust style guidelines. All code should be formatted using `rustfmt` and should pass `clippy` checks:
 
-### Commit Messages
+```bash
+# Format code
+cargo fmt
 
-- Use the present tense ("Add feature" not "Added feature")
-- Use the imperative mood ("Move cursor to..." not "Moves cursor to...")
-- Limit the first line to 72 characters or less
-- Reference issues and pull requests after the first line
-- Consider using a structured format:
-  ```
-  [Component] Short summary (up to 72 chars)
-  
-  More detailed explanation, if necessary. Wrap lines at around 72
-  characters. Explain the problem this commit is solving. Focus on why
-  you are making this change as opposed to how.
-  
-  Fixes #123
-  ```
+# Run clippy
+cargo clippy -- -D warnings
+```
 
-### Documentation
+Additional style guidelines:
 
-- Use proper grammatical sentences with punctuation
-- Keep documentation up-to-date with code changes
-- Include examples where appropriate
-- Document all public API functions, structs, and traits
-- Use Markdown formatting in doc comments and documentation files
+- Use meaningful variable names
+- Add comments for complex logic
+- Keep functions small and focused
+- Use Rust idioms and patterns
+- Avoid using `unsafe` code without strong justification
+- Use type-safe approaches rather than string manipulation when possible
+
+## Testing Guidelines
+
+All new features and bug fixes should include appropriate tests:
+
+- **Unit tests**: Test individual components in isolation
+- **Integration tests**: Test components working together
+- **End-to-end tests**: Test complete workflows
+
+To run tests:
+
+```bash
+# Run all tests
+cargo test
+
+# Run specific test
+cargo test test_name
+
+# Run tests with extended output
+cargo test -- --nocapture
+```
+
+For DNS-specific testing, use the included test scripts in the `tools/` directory:
+
+```bash
+./tools/dnscheck.sh 127.0.0.1:5353
+```
+
+## Documentation
+
+Documentation is crucial for the project's usability:
+
+- **Code Documentation**: All public API interfaces should have rustdoc comments
+- **Wiki**: Update wiki pages when adding or changing features
+- **README**: Keep the README up-to-date with current features and instructions
+- **Examples**: Provide example configurations and usage scenarios
+
+Generate documentation locally:
+
+```bash
+cargo doc --open
+```
 
 ## Priority Areas
 
-We are particularly interested in contributions in these areas:
+We're currently focusing on these key areas for contributions:
 
 1. **Web UI Development**:
-   - Creating a responsive, user-friendly interface for DNS management
-   - Implementing dashboard components for monitoring DNS health
-   - Building forms for record management with validation
+   - Implementation of administrative interface
+   - Record management components
+   - Dashboard visualizations
+   - User experience improvements
 
 2. **API Service**:
-   - Implementing RESTful endpoints for DNS record CRUD operations
-   - Adding authentication and authorization mechanisms
-   - Developing batch operations for efficient record updates
+   - RESTful API implementation
+   - Authentication and authorization
+   - Rate limiting and security
+   - API documentation
 
 3. **User Management**:
-   - Building a role-based access control system
-   - Implementing secure authentication flows
-   - Creating administrative tools for user management
+   - Authentication mechanisms
+   - Role-based access control
+   - User profile management
+   - Multi-factor authentication
 
-4. **Documentation**:
-   - Improving guides and examples
-   - Creating API documentation
-   - Adding diagrams and architecture documentation
+4. **Testing Improvements**:
+   - Automated integration tests
+   - Performance benchmarks
+   - Security testing
+   - Test coverage improvements
 
-5. **Testing**:
-   - Unit tests for core components
-   - Integration tests for end-to-end validation
-   - Building automated CI pipelines
+5. **Documentation**:
+   - User guides
+   - API documentation
+   - Deployment scenarios
+   - Troubleshooting guides
 
-## Community
+## Issue and Pull Request Process
 
-- Join our [Discord server](https://discord.com/channels/1179651660184817714/1369586647393370253) for discussions
-- Follow the project on [Twitter](https://x.com/thakares)
-- Subscribe to our [mailing list](https://example.com/mailing-list) for updates
+### Creating Issues
 
-## License
+- Use issue templates when available
+- Provide clear reproduction steps for bugs
+- Include environment details (OS, Rust version, etc.)
+- For feature requests, explain the use case and benefits
 
-By contributing to nx9-dns-server, you agree that your contributions will be licensed under the project's [GNU General Public License v3.0 (GPLv3)](LICENSE).
+### Pull Request Process
 
----
+1. Reference any related issues using GitHub keywords (e.g., "Fixes #123")
+2. Provide a clear description of the changes
+3. Include screenshots for UI changes
+4. Add notes about testing done
+5. Update documentation as needed
+6. Ensure CI checks pass
 
-Thank you for your interest in improving nx9-dns-server! We appreciate your time and effort in contributing to this project.
+## Commit Message Guidelines
+
+We follow a simplified version of the [Conventional Commits](https://www.conventionalcommits.org/) format:
+
+```
+<type>(<scope>): <description>
+
+[optional body]
+
+[optional footer]
+```
+
+Types include:
+- **feat**: A new feature
+- **fix**: A bug fix
+- **docs**: Documentation changes
+- **style**: Code style changes (formatting, etc.)
+- **refactor**: Code refactoring
+- **test**: Adding or updating tests
+- **chore**: Updates to build process, dependencies, etc.
+
+Example:
+```
+feat(dns): add support for CAA record type
+
+Implement support for Certificate Authority Authorization records
+according to RFC 6844.
+
+Resolves: #45
+```
+
+## Review Process
+
+All contributions undergo review before being merged:
+
+1. **Automated checks**: CI pipeline for tests, linting, and security scans
+2. **Code review**: At least one maintainer must approve the changes
+3. **Discussion**: Address any feedback or questions
+4. **Final approval**: Maintainer approves and merges
+
+Expect feedback within 1-2 weeks. Please be responsive to review comments.
+
+## Release Process
+
+nx9-dns-server follows semantic versioning (MAJOR.MINOR.PATCH):
+
+- MAJOR: Incompatible API changes
+- MINOR: New functionality in a backward-compatible manner
+- PATCH: Backward-compatible bug fixes
+
+Release steps:
+1. Update version in `Cargo.toml` and other relevant files
+2. Update `CHANGELOG.md` with notable changes
+3. Create a release tag
+4. Build and publish release artifacts
+
+## Getting Help
+
+If you need assistance with contributing:
+
+- Open a discussion on GitHub
+- Check existing issues and PRs for similar topics
+- Join our community chat (link in project README)
+- Email the maintainers directly for sensitive matters
+
+Thank you for contributing to nx9-dns-server! Your efforts help improve DNS infrastructure for everyone.
