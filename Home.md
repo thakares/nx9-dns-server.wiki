@@ -8,18 +8,18 @@ nx9-dns-server is designed to serve as an authoritative DNS server for any domai
 
 ## Wiki Pages
 
-* [[Home](https:///Home)](Home) - This page
-* [[Installation and Setup](https://github.com/thakares/nx9-dns-server/wiki/Installation-and-Setup](Installation-and-Setup) - How to install and configure nx9-dns-server
-* [[Architecture Overview](https:///Architecture-Overview)](Architecture-Overview) - Technical architecture and design details
-* [[DNS Record Management](https:///DNS-Record-Management)](DNS-Record-Management) - How to manage DNS records
-* [[DNSSEC Implementation](https:///DNSSEC-Implementation)](DNSSEC-Implementation) - DNSSEC support and configuration
-* [[Deployment Options](https:///Deployment-Options)](Deployment-Options) - Traditional and Docker deployment methods
+* [[Home](https:./)] - This page
+* [[Installation and Setup](./Installation-and-Setup)] - How to install and configure nx9-dns-server
+* [[Architecture Overview](./Architecture-Overview)]- Technical architecture and design details
+* [[DNS Record Management](./DNS-Record-Management)]- How to manage DNS records
+* [[DNSSEC Implementation](./DNSSEC-Implementation)]- DNSSEC support and configuration
+* [[Deployment Options](./Deployment-Options)]- Traditional and Docker deployment methods
 
 ## Project Status
 
 nx9-dns-server is under active development. Core DNS server functionality and DNSSEC implementation are complete, with web UI, RESTful API service, and user management system currently in progress.
 
-We welcome contributions! Please see the [[Contributing Guidelines](https://claude.ai/chat/Contributing-Guidelines)](Contributing-Guidelines) for more information on how to get involved.
+We welcome contributions! Please see the [[Contributing Guidelines](./Contributing-Guidelines)] for more information on how to get involved.
 
 ## License
 
@@ -27,4 +27,4 @@ nx9-dns-server is licensed under the GNU General Public License v3.0 (GPLv3).
 
 ## Support
 
-If you encounter any issues or have questions, please [[open an issue](https://github.com/thakares/nx9-dns-server/issues)](https://github.com/thakares/nx9-dns-server/issues) on GitHub.
+If you encounter any issues or have questions, please [[open an issue](https://github.com/thakares/nx9-dns-server/issues)] on GitHub.
