@@ -236,7 +236,7 @@ Check:
 
 ### How can I contribute to nx9-dns-server?
 
-We welcome contributions! See our [Contributing Guidelines](../Contributing-Guidelines) for details.
+We welcome contributions! See our [Contributing Guidelines](./Contributing-Guidelines) for details.
 
 Priority areas for contribution:
 1. Web UI development
