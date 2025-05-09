@@ -17,7 +17,7 @@ nx9-dns-server is designed to serve as an authoritative DNS server for any domai
 * [[Configuration Reference](./Configuration-Reference)] - Configuration Reference
 * [[Testing and Diagnostics](./Testing-and-Diagnostics)] - Testing and Diagnostics
 * [[Roadmap](./Roadmap)] - Roadmap
- 
+* [[Frequently Asked Questions](./Frequently-Asked-Questions)] - Frequently Asked Questions
 
 ## Project Status
 
