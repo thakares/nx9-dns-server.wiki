@@ -8,20 +8,12 @@ nx9-dns-server is designed to serve as an authoritative DNS server for any domai
 
 ## Wiki Pages
 
-* [[Home](https://claude.ai/chat/Home)](Home) - This page
-* [[Installation and Setup](https://claude.ai/chat/Installation-and-Setup)](Installation-and-Setup) - How to install and configure nx9-dns-server
-* [[Architecture Overview](https://claude.ai/chat/Architecture-Overview)](Architecture-Overview) - Technical architecture and design details
-* [[DNS Record Management](https://claude.ai/chat/DNS-Record-Management)](DNS-Record-Management) - How to manage DNS records
-* [[DNSSEC Implementation](https://claude.ai/chat/DNSSEC-Implementation)](DNSSEC-Implementation) - DNSSEC support and configuration
-* [[Deployment Options](https://claude.ai/chat/Deployment-Options)](Deployment-Options) - Traditional and Docker deployment methods
-* [[Configuration Reference](https://claude.ai/chat/Configuration-Reference)](Configuration-Reference) - Complete configuration options
-* [[API Reference](https://claude.ai/chat/API-Reference)](API-Reference) - REST API documentation (Coming soon)
-* [[Web UI Guide](https://claude.ai/chat/Web-UI-Guide)](Web-UI-Guide) - Web interface documentation (Coming soon)
-* [[User Management](https://claude.ai/chat/User-Management)](User-Management) - User roles and permissions (Coming soon)
-* [[Testing and Diagnostics](https://claude.ai/chat/Testing-and-Diagnostics)](Testing-and-Diagnostics) - Verification and troubleshooting tools
-* [[Contributing Guidelines](https://claude.ai/chat/Contributing-Guidelines)](Contributing-Guidelines) - How to contribute to the project
-* [[Roadmap](https://claude.ai/chat/Roadmap)](Roadmap) - Planned features and improvements
-* [[Frequently Asked Questions](https://claude.ai/chat/Frequently-Asked-Questions)](Frequently-Asked-Questions) - Common questions and answers
+* [[Home](https:///Home)](Home) - This page
+* [[Installation and Setup](https:///Installation-and-Setup)](Installation-and-Setup) - How to install and configure nx9-dns-server
+* [[Architecture Overview](https:///Architecture-Overview)](Architecture-Overview) - Technical architecture and design details
+* [[DNS Record Management](https:///DNS-Record-Management)](DNS-Record-Management) - How to manage DNS records
+* [[DNSSEC Implementation](https:///DNSSEC-Implementation)](DNSSEC-Implementation) - DNSSEC support and configuration
+* [[Deployment Options](https:///Deployment-Options)](Deployment-Options) - Traditional and Docker deployment methods
 
 ## Project Status
 
