@@ -9,7 +9,7 @@ nx9-dns-server is designed to serve as an authoritative DNS server for any domai
 ## Wiki Pages
 
 * [[Home](https:///Home)](Home) - This page
-* [[Installation and Setup](https:///Installation-and-Setup)](Installation-and-Setup) - How to install and configure nx9-dns-server
+* [[Installation and Setup](https://github.com/thakares/nx9-dns-server/wiki/Installation-and-Setup](Installation-and-Setup) - How to install and configure nx9-dns-server
 * [[Architecture Overview](https:///Architecture-Overview)](Architecture-Overview) - Technical architecture and design details
 * [[DNS Record Management](https:///DNS-Record-Management)](DNS-Record-Management) - How to manage DNS records
 * [[DNSSEC Implementation](https:///DNSSEC-Implementation)](DNSSEC-Implementation) - DNSSEC support and configuration
