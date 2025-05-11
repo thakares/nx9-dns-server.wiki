@@ -11,6 +11,7 @@ nx9-dns-server is designed to serve as an authoritative DNS server for any domai
 * [[Home](https:./)] - This page
 * [[Installation and Setup](./Installation-and-Setup)] - How to install and configure nx9-dns-server
 * [[Architecture Overview](./Architecture-Overview)]- Technical architecture and design details
+* [[Algorithm & Flowchart](./Algorithm-flowchart)] - Algorithm & Flowchart
 * [[DNS Record Management](./DNS-Record-Management)]- How to manage DNS records
 * [[DNSSEC Implementation](./DNSSEC-Implementation)]- DNSSEC support and configuration
 * [[Deployment Options](./Deployment-Options)]- Traditional and Docker deployment methods
